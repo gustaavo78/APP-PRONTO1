@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sono Certo - Portal do Sono</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Tela de Boas-Vindas */
+        .welcome-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            animation: fadeOut 1s ease-in-out 2.5s forwards;
+        }
+
+        @keyframes fadeOut {
+            to {
+                opacity: 0;
+                visibility: hidden;
+            }
+        }
+
+        .welcome-content {
+            text-align: center;
+            color: white;
+            animation: pulse 1.5s ease-in-out;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .welcome-moon {
+            font-size: 100px;
+            margin-bottom: 30px;
+            animation: float 2s ease-in-out infinite;
+            filter: drop-shadow(0 0 30px rgba(147, 51, 234, 0.6));
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .welcome-title {
+            font-size: 48px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.4);
+            background: linear-gradient(135deg, #a78bfa 0%, #c084fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .welcome-subtitle {
+            font-size: 20px;
+            opacity: 0.8;
+            color: #c4b5fd;
+        }
+
+        /* Container Principal */
+        .main-container {
+            padding: 40px 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+            animation: slideUp 0.8s ease-out 3s backwards;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .header-logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            background: rgba(139, 92, 246, 0.1);
+            padding: 15px 30px;
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+            margin-bottom: 30px;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+
+        .header-logo span {
+            font-size: 32px;
+            filter: drop-shadow(0 0 10px rgba(147, 51, 234, 0.5));
+        }
+
+        .header-logo h1 {
+            color: #e9d5ff;
+            font-size: 28px;
+            font-weight: 600;
+        }
+
+        .pain-message {
+            background: rgba(30, 27, 75, 0.6);
+            backdrop-filter: blur(10px);
+            padding: 35px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            max-width: 900px;
+            margin: 0 auto 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        .pain-message h2 {
+            color: #e9d5ff;
+            font-size: 28px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .pain-message p {
+            color: rgba(233, 213, 255, 0.85);
+            font-size: 17px;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .pain-highlight {
+            color: #fbbf24;
+            font-weight: 600;
+            text-shadow: 0 0 20px rgba(251, 191, 36, 0.3);
+        }
+
+        /* Grid de Módulos */
+        .modules-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .module-card {
+            background: rgba(30, 27, 75, 0.8);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            position: relative;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .module-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            border-color: rgba(139, 92, 246, 0.5);
+        }
+
+        .module-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #8b5cf6, #ec4899);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .module-card:hover::before {
+            opacity: 1;
+        }
+
+        .module-header {
+            height: 140px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 70px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .module-header::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(180deg); }
+        }
+
+        /* Cores dos módulos - mais escuras e suaves */
+        .tea-bg { background: linear-gradient(135deg, #065f46, #047857); }
+        .program-bg { background: linear-gradient(135deg, #1e3a8a, #1e40af); }
+        .skin-bg { background: linear-gradient(135deg, #831843, #9f1239); }
+        .sleep-bg { background: linear-gradient(135deg, #164e63, #0e7490); }
+        .digital-bg { background: linear-gradient(135deg, #4c1d95, #5b21b6); }
+        .natural-bg { background: linear-gradient(135deg, #78350f, #92400e); }
+        .therapy-bg { background: linear-gradient(135deg, #134e4a, #115e59); }
+        .nutrition-bg { background: linear-gradient(135deg, #713f12, #854d0e); }
+        .recovery-bg { background: linear-gradient(135deg, #701a75, #86198f); }
+
+        .module-body {
+            padding: 25px;
+            background: rgba(30, 27, 75, 0.5);
+        }
+
+        .module-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #e9d5ff;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .module-description {
+            color: rgba(233, 213, 255, 0.75);
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .module-benefit {
+            background: rgba(251, 191, 36, 0.15);
+            color: #fbbf24;
+            padding: 10px 15px;
+            border-radius: 10px;
+            font-size: 14px;
+            margin-bottom: 20px;
+            border-left: 3px solid #fbbf24;
+        }
+
+        .module-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .module-badge {
+            background: linear-gradient(135deg, #7c3aed, #8b5cf6);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .module-arrow {
+            width: 30px;
+            height: 30px;
+            background: rgba(139, 92, 246, 0.2);
+            color: #c4b5fd;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .module-card:hover .module-arrow {
+            background: #8b5cf6;
+            color: white;
+            transform: translateX(5px);
+        }
+
+        /* Animação de entrada dos cards */
+        .module-card {
+            animation: cardEntry 0.6s ease-out backwards;
+        }
+
+        .module-card:nth-child(1) { animation-delay: 3.2s; }
+        .module-card:nth-child(2) { animation-delay: 3.3s; }
+        .module-card:nth-child(3) { animation-delay: 3.4s; }
+        .module-card:nth-child(4) { animation-delay: 3.5s; }
+        .module-card:nth-child(5) { animation-delay: 3.6s; }
+        .module-card:nth-child(6) { animation-delay: 3.7s; }
+        .module-card:nth-child(7) { animation-delay: 3.8s; }
+        .module-card:nth-child(8) { animation-delay: 3.9s; }
+        .module-card:nth-child(9) { animation-delay: 4.0s; }
+
+        @keyframes cardEntry {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .welcome-title {
+                font-size: 36px;
+            }
+
+            .welcome-moon {
+                font-size: 80px;
+            }
+
+            .modules-container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .main-container {
+                padding: 20px 15px;
+            }
+
+            .pain-message h2 {
+                font-size: 22px;
+            }
+
+            .pain-message p {
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Tela de Boas-Vindas -->
+    <div class="welcome-screen">
+        <div class="welcome-content">
+            <div class="welcome-moon">🌙</div>
+            <h1 class="welcome-title">Sono Certo</h1>
+            <p class="welcome-subtitle">Preparando seu portal do sono...</p>
+        </div>
+    </div>
+
+    <!-- Conteúdo Principal -->
+    <div class="main-container">
+        <div class="header">
+            <div class="header-logo">
+                <span>🌙</span>
+                <h1>Sono Certo</h1>
+            </div>
+            
+            <div class="pain-message">
+                <h2>😔 Cansado de Passar Noites em Claro?</h2>
+                <p>
+                    Sabemos como é <span class="pain-highlight">devastador</span> ficar rolando na cama por horas, 
+                    assistindo o relógio marcar 2h... 3h... 4h da manhã. A <span class="pain-highlight">exaustão</span> 
+                    no dia seguinte, a irritabilidade, a dificuldade de concentração...
+                </p>
+                <p>
+                    <strong>Você não está sozinho.</strong> Milhões sofrem com insônia, mas poucos encontram 
+                    soluções que realmente funcionam. <span class="pain-highlight">Hoje isso muda para você.</span> 
+                    Nossos módulos são baseados em ciência e técnicas comprovadas que já transformaram 
+                    a vida de milhares de pessoas.
+                </p>
+            </div>
+        </div>
+
+        <div class="modules-container">
+            <!-- Chás Naturais -->
+            <a href="https://gamma.app/docs/6aytv0tnowbe57l" target="_blank" class="module-card">
+                <div class="module-header tea-bg">🍵</div>
+                <div class="module-body">
+                    <h3 class="module-title">
+                        Chás Naturais
+                    </h3>
+                    <p class="module-description">
+                        Receitas milenares e guias completos sobre chás terapêuticos que melhoram naturalmente a qualidade do seu sono
+                    </p>
+                    <div class="module-benefit">
+                        💡 Adormeça 30min mais rápido sem medicamentos
+                    </div>
+                    <div class="module-footer">
+                        <span class="module-badge">Acessar agora</span>
+                        <span class="module-arrow">→</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Programa 7 Dias -->
+            <a href="https://gamma.app/docs/opkmpdbhgn0cepz" target="_blank" class="module-card">
+                <div class="module-header program-bg">📅</div>
+                <div class="module-body">
+                    <h3 class="module-title">
+                        Programa 7 Dias
+                    </h3>
+                    <p class="module-description">
+                        Plano estruturado e comprovado para aliviar ansiedade e conquistar o sono reparador em apenas uma semana
+                    </p>
+                    <div class="module-benefit">
+                        💡 87% relatam melhora significativa em 7 dias
+                    </div>
+                    <div class="module-footer">
+                        <span class="module-badge">Passo a passo</span>
+                        <span class="module-arrow">→</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Pele e Recuperação - ORIGINAL -->
+            <a href="https://gamma.app/docs/pjbewllnbt0uyrh" target="_blank" class="module-card">
+                <div class="module-header skin-bg">✨</div>
+                <div class="module-body">
+                    <h3 class="module-title">
+                        Pele e Recuperação
+                    </h3>
+                    <p class="module-description">
+                        Descubra a relação vital entre sono de qualidade e a saúde radiante da sua pele
+                    </p>
+                    <div class="module-benefit">
+                        💡 Aparente 5 anos mais jovem dormindo melhor
+                    </div>
+                    <div class="module-footer">
+                        <span class="module-badge">Acessar agora</span>
+                        <span class="module-arrow">→</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Adormecer em 10-20 Min - ORIGINAL -->
+            <a href="https://gamma.app/docs/aopjxwr6vsgr7mu" target="_blank" class="module-card">
+                <div class="module-header sleep-bg">😴</div>
+                <div class="module-body">
+                    <h3 class="module-title">
+                        Adormecer em 10-20 Min
+                    </h3>
+                    <p class="module-description">
+                        Técnicas cientificamente comprovadas para adormecer rapidamente e acordar revigorado
+                    </p>
+                    <div class="module-benefit">
+                        💡 Pare de contar carneirinhos, durma de verdade
+                    </div>
+                    <div class="module-footer">
+                        <span class="module-badge">Guia prático</span>
+                        <span class="module-arrow">→</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Curfew Digital - ORIGINAL -->
+            <a href="https://gamma.app/docs/zplqd9vqi6r9h1z" target="_blank" class="module-card">
+                <div class="module-header digital-bg">📱</div>
+                <div class="module-body">
+                    <h3 class="module-title">
+                        Curfew Digital e Café
+                    </h3>
+                    <p class="module-description">
+                        Controle inteligente de telas e cafeína para maximizar a qualidade do seu descanso
+                    </p>
+                    <div class="module-benefit">
+                        💡 Elimine os 2 maiores sabotadores do sono
+                    </div>
+                    <div class="module-footer">
+                        <span class="module-badge">Novo conteúdo</span>
+                        <span class="module-arrow">→</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Remédios Naturais -->
+            <a href="https://gamma.app/docs/kt749veehwvpxc2" target="_blank" class="module-card">
+                <div class="module-header natural-bg">🌿</div>
+                <div class="module-body">
+                    <h3 class="module-title">
+                        Remédios Naturais
+                    </h3>
+                    <p class="module-description">
+                        Tradições ancestrais e remédios naturais do mundo todo para um sono profundo e restaurador
+                    </p>
+                    <div class="module-benefit">
+                        💡 Soluções sem efeitos colaterais ou dependência
+                    </div>
+                    <div class="module-footer">
+                        <span class="module-badge">Acessar agora</span>
+                        <span class="module-arrow">→</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- NOVO: Técnicas Terapêuticas -->
+            <a href="https://gamma.app/docs/dwfikw05o3e77wi" target="_blank" class="module-card">
+                <div class="module-header therapy-bg">🧘</div>
+                <div class="module-body">
+                    <h3 class="module-title">
+                        Técnicas Terapêuticas
+                    </h3>
+                    <p class="module-description">
+                        Métodos terapêuticos comprovados para relaxamento profundo e combate à insônia crônica
+                    </p>
+                    <div class="module-benefit">
+                        💡 Reduza a ansiedade noturna em até 70%
+                    </div>
+                    <div class="module-footer">
+                        <span class="module-badge">Exclusivo</span>
+                        <span class="module-arrow">→</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- NOVO: Guia Nutricional -->
+            <a href="https://gamma.app/docs/57mdsbhj5s57088" target="_blank" class="module-card">
+                <div class="module-header nutrition-bg">🥗</div>
+                <div class="module-body">
+                    <h3 class="module-title">
+                        Guia Nutricional do Sono
+                    </h3>
+                    <p class="module-description">
+                        Alimentos e nutrientes essenciais que promovem o sono profundo e restaurador naturalmente
+                    </p>
+                    <div class="module-benefit">
+                        💡 Melhore seu sono através da alimentação
+                    </div>
+                    <div class="module-footer">
+                        <span class="module-badge">Completo</span>
+                        <span class="module-arrow">→</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- NOVO: Recuperação Avançada -->
+            <a href="https://gamma.app/docs/tt65ujaqa2y92t5" target="_blank" class="module-card">
+                <div class="module-header recovery-bg">💆</div>
+                <div class="module-body">
+                    <h3 class="module-title">
+                        Recuperação Avançada
+                    </h3>
+                    <p class="module-description">
+                        Protocolos avançados de recuperação física e mental através do sono otimizado
+                    </p>
+                    <div class="module-benefit">
+                        💡 Acelere sua recuperação em até 40%
+                    </div>
+                    <div class="module-footer">
+                        <span class="module-badge">Premium</span>
+                        <span class="module-arrow">→</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+</body>
+</html>
